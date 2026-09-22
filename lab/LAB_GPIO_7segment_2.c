@@ -12,17 +12,6 @@ void setup(void){
     // Intialize FND pins and Others
     FND_init(pinFND);
     FND_select_init(selectFND);   
-    
-    for(int i = 0; i < 8; i++){
-        GPIO_init(pinFND[i], OUTPUT);          
-        GPIO_otype(pinFND[i], PUSH_PULL);               
-        GPIO_ospeed(pinFND[i], MEDIUM_SPEED);   
-    }
-   
-    for(int i=0; i<4; i++){
-        GPIO_init(selectFND[i], OUTPUT);          
-        GPIO_otype(selectFND[i], PUSH_PULL);                
-    }
 
     GPIO_init(BUTTON_PIN, INPUT);
     GPIO_pupd(BUTTON_PIN, PULL_UP);
@@ -41,6 +30,8 @@ int main(void) {
     int lastButtonState = HIGH; // 이전 버튼 상태
 
    while(1){
+
+
         // 1. 버튼 상태 읽기 (PA_4 비트 정규화)
         buttonState = (GPIO_read(BUTTON_PIN) != 0) ? HIGH : LOW;
 

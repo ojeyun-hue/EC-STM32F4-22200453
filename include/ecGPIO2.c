@@ -142,6 +142,8 @@ void FND_init(PinName_t *pinFND){
 	for (int i=0; i<8; i++){
 		_fndPins[i] = pinFND[i];
 		GPIO_init(_fndPins[i], OUTPUT);
+		GPIO_otype(_fndPins[i], PUSH_PULL);
+		GPIO_ospeed(_fndPins[i], MEDIUM_SPEED);
 	}
 }
 
@@ -150,6 +152,7 @@ void FND_select_init(PinName_t *selectFND){
     for (int i=0; i<4; i++){
 		_fndSel[i] = selectFND[i];
 		GPIO_init(_fndSel[i], OUTPUT);
+		GPIO_otype(_fndSel[i], PUSH_PULL);
 	}
 }
 
