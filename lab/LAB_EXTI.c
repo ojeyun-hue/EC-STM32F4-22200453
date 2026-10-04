@@ -18,16 +18,15 @@ void setup(void)
 }
 // MAIN  ----------------------------------------
 int main(void) {
+
 	setup();
+
 	while (1){
-		for(int i=0;i<250;i++){
-			FND_select(1);
-			FND_display(counter/10);
-			delay_ms(delay);
-			FND_select(0);
-			FND_display(counter%10);
-			delay_ms(delay);
+		FND_select(1);
+		FND_display(counter/10);
+		delay_ms(1000);
 		}
+
 		if(reset_flag){
 			reset_flag = 0;
 		}
@@ -35,8 +34,8 @@ int main(void) {
 			counter++;
 			if(counter>T_final) counter = 0;
 		}
-	}
 }
+
 
 void EXTI2_IRQHandler(void) {
 	if (is_pending_EXTI(SW1_PIN)) {
