@@ -10,7 +10,6 @@ Description      : LAB - EXTI(1 minit up counter using 7-segment in JKIT)
 
 
 #include "ecSTM32F4v2.h"
-
 // Initialiization 
 void setup(void)
 {
@@ -18,15 +17,12 @@ void setup(void)
 }
 // MAIN  ----------------------------------------
 int main(void) {
-
 	setup();
-
 	while (1){
-		FND_select(1);
-		FND_display(counter/10);
-		delay_ms(1000);
-		}
-
+			FND_select(0);
+			FND_display(counter%10);
+			delay_ms(1000);
+		
 		if(reset_flag){
 			reset_flag = 0;
 		}
@@ -34,6 +30,7 @@ int main(void) {
 			counter++;
 			if(counter>T_final) counter = 0;
 		}
+	}
 }
 
 

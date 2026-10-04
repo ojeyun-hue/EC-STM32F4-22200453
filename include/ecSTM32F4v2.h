@@ -4,7 +4,7 @@
 @ Embedded Controller by Young-Keun Kim - Handong Global University
 Author           : JeYun Oh
 Created          : 05-03-2021
-Modified         : 01-10-2026 
+Modified         : 04-10-2026 
 Language/ver     : C++ in VS Code
 
 Description      : ecSTM32F4v2 Library. 
