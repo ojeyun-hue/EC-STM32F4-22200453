@@ -1,8 +1,8 @@
 /*----------------------------------------------------------------\
 @ Embedded Controller by Young-Keun Kim - Handong Global University
-Author           : [ YOUR NAME GOES HERE !!!!!]
+Author           : JeYun Oh
 Created          : 05-03-2021
-Modified         : 00-00-2026 [WRITE THE DATE!!!!]
+Modified         : 14-10-2026 
 Language/ver     : C++ in VS Code
 
 Description      : SysTick Library. Distributed to Students for LAB_SYSTICK
@@ -27,6 +27,7 @@ void SysTick_init(void);
 void SysTick_Handler(void);
 void SysTick_counter(void);
 void delay_ms(uint32_t msec);
+void delay_us(uint32_t usec);
 void SysTick_reset(void);
 uint32_t SysTick_val(void);
 

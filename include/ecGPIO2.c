@@ -36,6 +36,7 @@ void GPIO_init(PinName_t pinName, uint32_t mode){
 	// void RCC_GPIO_enable(GPIO_TypeDef *Port); 
 
 	GPIO_mode(pinName, mode);
+
 }
 
 

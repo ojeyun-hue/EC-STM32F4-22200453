@@ -24,7 +24,7 @@ Description      : GPIO Library. Distributed to Students for LAB_GPIO
 #define LOW  0
 
 #define LED_PIN 	PA_5
-#define BUTTON_PIN  PA_4
+#define BUTTON_PIN  PC_13
 
 /*---------------------------------------------------------------- 
                     [EXERCISE]
@@ -39,6 +39,7 @@ Description      : GPIO Library. Distributed to Students for LAB_GPIO
 
 #define LOW_SPEED 0x00
 #define MEDIUM_SPEED 0x01
+#define FAST_SPEED 0x10
 
 
 #ifdef __cplusplus

@@ -1,8 +1,8 @@
 /*----------------------------------------------------------------\
 @ Embedded Controller by Young-Keun Kim - Handong Global University
-Author           : [ YOUR NAME GOES HERE !!!!!]
+Author           : JeYun Oh
 Created          : 05-03-2021
-Modified         : 00-00-2026 [WRITE THE DATE!!!!]
+Modified         : 14-10-2026 
 Language/ver     : C++ in VS Code
 
 Description      : SysTick Library. Distributed to Students for LAB_SYSTICK
@@ -14,6 +14,7 @@ Description      : SysTick Library. Distributed to Students for LAB_SYSTICK
 
 
 volatile uint32_t msTicks;
+volatile uint32_t usTicks;
 
 // Initialize 1 ms tick of SysTick timer. 
 // Must call AFTER RCC_HSI_init() (16 MHz) or RCC_PLL_init() (84 MHz)
@@ -56,6 +57,7 @@ void SysTick_Handler(void){
 // Increment msTicks every 1 ms
 void SysTick_counter(void){
 	msTicks++;
+	usTicks += 1000;	// increment 1000 us every 1 ms
 }	
 
 // Blocking delay in milliseconds
@@ -63,6 +65,13 @@ void delay_ms (uint32_t msec){
   	uint32_t curTicks;
   	curTicks = msTicks;
 	while ((msTicks - curTicks) < msec){;}		// unsigned math: safe across wrap-around
+}
+
+// Blocking delay in microseconds
+void delay_us (uint32_t usec){
+  	uint32_t curTicks;
+  	curTicks = usTicks;
+	while ((usTicks - curTicks) < usec){;}		// unsigned math: safe across wrap-around
 }
 
 
@@ -76,6 +85,3 @@ void SysTick_reset(void)
 uint32_t SysTick_val(void) {
 	return SysTick->VAL;
 }
-
-
-
