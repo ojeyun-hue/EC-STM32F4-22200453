@@ -10,6 +10,14 @@ Description      : LAB - EXTI(1 minit up counter using 7-segment in JKIT)
 
 
 #include "ecSTM32F4v2.h"
+
+volatile uint8_t counter = 0;
+volatile uint8_t reset_flag = 0;
+volatile uint8_t paused = 0;
+volatile uint8_t delay = 2;
+
+
+
 // Initialiization 
 void setup(void)
 {

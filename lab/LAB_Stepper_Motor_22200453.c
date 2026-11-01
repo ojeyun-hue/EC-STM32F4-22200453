@@ -24,7 +24,7 @@ void setup(void){
     GPIO_init(BUTTON_PIN, INPUT);                   // GPIOC pin13 initialization
     EXTI_init(BUTTON_PIN, FALL,0);                  // External Interrupt Setting
 
-    stepper_init(HALF, pinStepper);                 // Stepper GPIO pin initialization
+    stepper_init(FULL, pinStepper);                 // Stepper GPIO pin initialization
     stepper_speed(6);                               // set stepper motor speed
 }
 
@@ -43,7 +43,7 @@ int main(void) {
 
 void EXTI15_10_IRQHandler(void) {  
     if (is_pending_EXTI(BUTTON_PIN)) {
-        stepper_stop();
+        paused =! paused;
         clear_pending_EXTI(BUTTON_PIN); // cleared by writing '1'
     }
 }

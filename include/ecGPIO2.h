@@ -31,15 +31,17 @@ Description      : GPIO Library. Distributed to Students for LAB_GPIO
 ---------------------------------------------------------------- */
 // ADD MORE  MACRO related to GPIO 
 // PU, PD, NO_PUPD, PUSH_PULL, LOW, MEDIUM, etc
-#define NO_PUPD 0x00
-#define PULL_UP 0x01
-#define PULL_DOWN 0x02
-
-#define PUSH_PULL 0x00
-
-#define LOW_SPEED 0x00
+#define NO_PUPD      0x00
+#define PULL_UP      0x01
+#define PULL_DOWN    0x02
+ 
+#define PUSH_PULL    0x00
+#define OPEN_DRAIN   1
+ 
+#define LOW_SPEED    0x00
 #define MEDIUM_SPEED 0x01
-#define FAST_SPEED 0x10
+#define FAST_SPEED   0x02     
+#define HIGH_SPEED   0x03
 
 
 #ifdef __cplusplus

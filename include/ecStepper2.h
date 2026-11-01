@@ -37,6 +37,8 @@ typedef struct {
   uint8_t out[4];
 } StateStepper_t;
 
+
+
 void stepper_init(uint32_t mode, PinName_t *pinStepper);
 void stepper_speed (uint32_t speedRPM);
 void stepper_step(uint32_t steps, uint32_t direction);

@@ -159,9 +159,10 @@ void FND_select_init(PinName_t *selectFND){
 
 // Display a number 0 - 9 only
 void FND_display(uint8_t num){
-    for(int i = 0; i < 8; i++){
-        GPIO_write(_fndPins[i], numberFND[num][i]);
-    }        
+	if (num > 11) num = 11;                       // 배열 범위 밖 접근 방지
+	for (int i = 0; i < 8; i++){
+		GPIO_write(_fndPins[i], numberFND[num][i]);
+	}
 }
 
 // Select display: FND0 to FND3

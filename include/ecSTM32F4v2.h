@@ -4,13 +4,16 @@
 @ Embedded Controller by Young-Keun Kim - Handong Global University
 Author           : JeYun Oh
 Created          : 05-03-2021
-Modified         : 04-10-2026 
+Modified         : 20-10-2026 
 Language/ver     : C++ in VS Code
 
 Description      : ecSTM32F4v2 Library. 
 /----------------------------------------------------------------*/
 #ifndef __EC_STM_H
 #define __EC_STM_H
+
+#include <stdio.h>
+#include <stdint.h>
 
 // STM built-In Library
 #include "stm32f4xx.h"
@@ -25,24 +28,22 @@ Description      : ecSTM32F4v2 Library.
 #include "ecSysTick2.h"
 //#include "ecTIM2.h"
 //#include "ecPWM2.h"
-//#include "ecStepper2.h"
+#include "ecStepper2.h"
 //#include "ecADC2.h"
-//#include "ecUART2.h"
+#include "ecUART2.h"
 
 #endif
 
-#define LED0_PIN   PB_12 		//EVAL board JKIT LED0
+		
 #define SW1_PIN    PD_2			//EVAL board JKIT SW2
 #define SW2_PIN    PA_4			//EVAL board JKIT SW2
+#define Photo      PA_0
+#define LED0_PIN   PB_12 
+
 #define T_final    9
 
-volatile uint8_t counter = 0;               
-volatile uint8_t reset_flag = 0;
-volatile uint8_t paused = 0;   
-volatile uint8_t delay = 2;
 
-PinName_t pinFND[8]    = {PB_0, PB_1, PB_2, PB_3, PB_4, PB_5, PB_6, PB_7};
-PinName_t selectFND[4] = {PA_10, PA_11, PC_4, PC_3};
+
 
 void MCU_init(void){
     // CLOCK PLL 84MHz
@@ -51,9 +52,7 @@ void MCU_init(void){
     // SysTick 1msec
     SysTick_init();    
     
-    // LED PC12
-    GPIO_init(LED0_PIN, OUTPUT);
-    //GPIO_pupd(LED0_PIN, PULL_DOWN);    
+     
     
     // Button PA5
     GPIO_init(SW1_PIN, INPUT);
@@ -62,8 +61,13 @@ void MCU_init(void){
     GPIO_init(SW2_PIN, INPUT);
     GPIO_pupd(SW2_PIN, PULL_UP);  // PULL-UP for EVAL board
 
-    FND_init(pinFND);
-    FND_select_init(selectFND);
+    GPIO_init(Photo, INPUT);
+    GPIO_pupd(Photo, PULL_UP);  // PULL-UP for EVAL board
+
+      // LED PC12
+    GPIO_init(LED0_PIN, OUTPUT);
+    //GPIO_pupd(LED0_PIN, PULL_DOWN); 
+
 
     // Initialize EXTI PD_2, PA_4
     EXTI_init(SW1_PIN, FALL, 10);

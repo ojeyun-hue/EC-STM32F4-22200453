@@ -104,4 +104,11 @@ void clear_pending_EXTI(PinName_t pinName){
 	EXTI->PR  |= (1 << pin);     
 }
 
+void led_toggle(PinName_t pinName){
+	GPIO_TypeDef *Port;
+	unsigned int pin; 
+	ecPinmap(pinName, &Port, &pin);
 
+	Port->ODR ^= (HIGH<<pin);
+
+}

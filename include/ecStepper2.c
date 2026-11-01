@@ -13,9 +13,10 @@ Description      : Stepper Library.c
 
 static PinName_t stepperPins[4];
 static volatile uint32_t _steps;
-static volatile uint32_t _step_delay = 100;     
-static const StateStepper_t *fsm;               
-static volatile uint32_t state = 0;             
+static volatile uint32_t _step_delay = 100;
+static const StateStepper_t *fsm; 
+static volatile uint32_t state = 0;
+static volatile uint8_t paused = 0;
 
 static const StateStepper_t fsm_Full[4] = { 
     {{S1,S3},{HIGH,HIGH,LOW,LOW}},  
@@ -58,6 +59,10 @@ void stepper_step(uint32_t steps, uint32_t direction){
     _steps = steps;
 
     for (uint32_t i = 0; i < _steps; i++){
+        while(paused){
+            stepper_stop();
+        }
+        
         state = fsm[state].next[direction];
         stepper_out(state);
         //delay_ms(_step_delay);    // [msec] delay
