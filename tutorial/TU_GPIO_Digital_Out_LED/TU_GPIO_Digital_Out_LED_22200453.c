@@ -49,4 +49,4 @@ int main(void) {
       while(1){
          GPIOA->ODR |= (1UL << LED_PIN);          // Change only LED_PIN = H  
       }
-}
+}     

@@ -104,7 +104,7 @@ uint32_t GPIO_read(PinName_t pinName){
 	ecPinmap(pinName,&Port,&pin);
 
    	//[TO-DO] YOUR CODE GOES HERE
-	return (Port->IDR) & (1UL<<pin);
+	return ((Port->IDR) & (1UL<<pin)) >> pin;
 }
 
 

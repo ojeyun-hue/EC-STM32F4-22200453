@@ -28,7 +28,7 @@ void EXTI_enable(PinName_t pinName);
 void EXTI_disable(PinName_t pinName);
 uint32_t is_pending_EXTI(PinName_t pinName);
 void clear_pending_EXTI(PinName_t pinName);
-
+void led_toggle(PinName_t pinName);
 
 #ifdef __cplusplus
 }

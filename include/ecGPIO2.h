@@ -32,7 +32,7 @@ Description      : GPIO Library. Distributed to Students for LAB_GPIO
 // ADD MORE  MACRO related to GPIO 
 // PU, PD, NO_PUPD, PUSH_PULL, LOW, MEDIUM, etc
 #define NO_PUPD      0x00
-#define PULL_UP      0x01
+#define PULL_UP      1
 #define PULL_DOWN    0x02
  
 #define PUSH_PULL    0x00

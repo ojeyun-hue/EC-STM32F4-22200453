@@ -14,6 +14,7 @@ Description      : ecSTM32F4v2 Library.
 
 #include <stdio.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 // STM built-In Library
 #include "stm32f4xx.h"
@@ -26,12 +27,14 @@ Description      : ecSTM32F4v2 Library.
 #include "ecGPIO2.h"
 #include "ecEXTI2.h"
 #include "ecSysTick2.h"
-//#include "ecTIM2.h"
-//#include "ecPWM2.h"
-#include "ecStepper2.h"
-//#include "ecADC2.h"
+#include "ecTIM2.h"
+#include "ecPWM2.h"
+//#include "ecStepper2.h"
+#include "ecADC2.h"
 #include "ecUART2.h"
-
+#include "ecICAP2.h"
+#include "ecDHT11.h"
+#include "ecI2C2.h"
 #endif
 
 		
